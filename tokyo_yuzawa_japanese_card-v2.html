@@ -1,0 +1,3121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>東京＋越後湯澤 旅遊日文發音速查卡</title>
+  <style>
+    /* 日系和紙色彩與字體系統 */
+    :root {
+      --bg-washi: #f7f4ee;
+      --bg-card: #fffdf9;
+      --bg-subtle: #eeeae1;
+      --indigo: #1e3a5f;
+      --indigo-dark: #142842;
+      --indigo-soft: #e6edf5;
+      --torii: #c83e2b;
+      --torii-soft: #fbeae7;
+      --green: #1f6f4a;
+      --green-soft: #e6f4ec;
+      --amber: #9a6200;
+      --amber-soft: #fff5df;
+      --text-main: #222222;
+      --text-muted: #5a5650;
+      --text-light: #7c7770;
+      --border: #dfd8cb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(30, 58, 95, 0.06);
+      --shadow-active: 0 4px 16px rgba(200, 62, 43, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-washi);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 92px;
+    }
+
+    /* 頂部標題與工具列 */
+    .app-header {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+      color: #fff;
+      padding: 18px 16px 14px;
+      position: relative;
+      border-bottom: 3px solid var(--torii);
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .app-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #f9f5eb;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.5px;
+    }
+
+    .header-backup-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .header-backup-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .app-subtitle {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* 提示條 */
+    .notice-banner {
+      display: none;
+      max-width: 720px;
+      margin: 10px auto 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .notice-banner.show {
+      display: block;
+    }
+
+    .tts-warning {
+      background: var(--torii-soft);
+      border: 1px solid #ecc0b9;
+      border-left: 4px solid var(--torii);
+      color: #7d2215;
+    }
+
+    .storage-warning {
+      background: var(--amber-soft);
+      border: 1px solid #ecd39d;
+      border-left: 4px solid var(--amber);
+      color: #6b4500;
+    }
+
+    .runtime-error {
+      background: #fdecec;
+      border: 1px solid #efb3b3;
+      border-left: 4px solid #b52424;
+      color: #781919;
+      word-break: break-word;
+    }
+
+    /* 黏貼頂部控制區 */
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 244, 238, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0 8px;
+    }
+
+    .controls-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .search-clear.show {
+      display: flex;
+    }
+
+    /* 語音選單 */
+    .voice-select-wrap {
+      display: none;
+      margin-bottom: 8px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .voice-select-wrap.show {
+      display: flex;
+    }
+
+    .voice-select {
+      flex: 1;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    /* 水平滑動分類標籤 */
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cat-tab.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .tab-badge {
+      display: inline-block;
+      min-width: 18px;
+      padding: 0 5px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--torii);
+      color: #fff;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .cat-tab.active .tab-badge {
+      background: #fff;
+      color: var(--indigo);
+    }
+
+    /* 主內容區 */
+    .main-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    /* JS 未啟用靜態提示（JS 正常執行時會被取代） */
+    .static-js-warning {
+      background: var(--torii-soft);
+      border: 1px solid #ecc0b9;
+      border-left: 5px solid var(--torii);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      color: #6f1c11;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .static-js-warning strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    /* 連續試聽控制列 */
+    .autoplay-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .autoplay-info {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .autoplay-info strong {
+      color: var(--indigo);
+    }
+
+    .autoplay-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: none;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.96);
+    }
+
+    .mini-btn.primary {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .mini-btn.danger {
+      background: var(--torii);
+      color: #fff;
+    }
+
+    .mini-btn.ghost {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    /* 發音小訣竅摺疊區塊 */
+    .tips-accordion {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .tips-accordion summary {
+      list-style: none;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .tips-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tips-accordion summary::after {
+      content: "▾";
+      font-size: 14px;
+      transition: transform 0.2s;
+    }
+
+    .tips-accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .tips-body {
+      padding: 0 14px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+    }
+
+    .tips-body ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .tips-body li {
+      margin-bottom: 5px;
+    }
+
+    /* 區塊標題 */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .section-heading::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--torii);
+      border-radius: 2px;
+    }
+
+    /* 句子卡片 */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phrase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+
+    .phrase-card.is-custom {
+      border-left: 4px solid var(--green);
+    }
+
+    .phrase-card.playing {
+      border-color: var(--torii);
+      box-shadow: var(--shadow-active);
+      background: #fffaf8;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .zh-meaning {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--indigo);
+      line-height: 1.35;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 4px;
+      flex: 0 0 auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+
+    .card-tag.custom-tag {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .jp-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin: 4px 0 6px;
+      letter-spacing: 0.3px;
+      word-break: break-word;
+    }
+
+    .romaji-text {
+      font-size: 13px;
+      color: var(--text-light);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      margin-bottom: 4px;
+    }
+
+    .hint-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--torii);
+      background: var(--torii-soft);
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+
+    .note-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 動態替換標籤 / 選單 */
+    .slot-area {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .slot-label {
+      font-size: 11.5px;
+      color: var(--text-light);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .slot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .slot-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-washi);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .slot-chip.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .slot-chip.custom-chip {
+      border-color: #9ecbb3;
+    }
+
+    .slot-chip.custom-chip.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .slot-select {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--indigo);
+      min-width: 140px;
+    }
+
+    /* 卡片操作按鈕列 */
+    .card-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 500px) {
+      .card-actions {
+        grid-template-columns: 1.15fr 1.05fr 0.9fr 1fr;
+      }
+      .btn-show-staff {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .custom-manage-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .action-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: all 0.12s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn.play-normal {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+    }
+
+    .action-btn.play-normal.is-playing {
+      background: var(--torii);
+      border-color: var(--torii);
+      animation: pulse 1.2s infinite;
+    }
+
+    .action-btn.play-slow {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: #cbd8e6;
+    }
+
+    .action-btn.play-slow.is-playing {
+      background: var(--torii);
+      color: #fff;
+      border-color: var(--torii);
+      animation: pulse 1.2s infinite;
+    }
+
+    .action-btn.btn-show-staff {
+      grid-column: 1 / -1;
+      background: #f3efe6;
+      color: var(--indigo-dark);
+      border-color: #d5ccbc;
+      padding: 10px;
+      font-size: 13.5px;
+    }
+
+    .action-btn.copied {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .action-btn.btn-edit {
+      flex: 1;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: #cbd8e6;
+      padding: 7px;
+      font-size: 12.5px;
+    }
+
+    .action-btn.btn-delete {
+      flex: 1;
+      background: #fff;
+      color: var(--torii);
+      border-color: #e4bbb4;
+      padding: 7px;
+      font-size: 12.5px;
+    }
+
+    .action-btn.btn-delete.confirming {
+      background: var(--torii);
+      color: #fff;
+      border-color: var(--torii);
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(200, 62, 43, 0.4); }
+      70% { box-shadow: 0 0 0 6px rgba(200, 62, 43, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 62, 43, 0); }
+    }
+
+    /* 常用單字替換網格 */
+    .vocab-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .vocab-group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin: 0 0 10px;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .vocab-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .vocab-item-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vocab-btn {
+      width: 100%;
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg-washi);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .vocab-btn.is-custom-vocab {
+      border-color: #9ecbb3;
+      background: #f4faf6;
+    }
+
+    .vocab-btn:active {
+      transform: scale(0.96);
+    }
+
+    .vocab-btn.is-playing {
+      border-color: var(--torii);
+      background: var(--torii-soft);
+    }
+
+    .vocab-jp {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .vocab-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .vocab-zh {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--indigo);
+      margin-top: 2px;
+    }
+
+    .vocab-manage {
+      display: flex;
+      gap: 4px;
+    }
+
+    .vocab-mini-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 4px;
+      cursor: pointer;
+    }
+
+    .vocab-mini-btn.del {
+      color: var(--torii);
+      border-color: #e4bbb4;
+    }
+
+    .vocab-mini-btn.del.confirming {
+      background: var(--torii);
+      color: #fff;
+      border-color: var(--torii);
+    }
+
+    /* 無搜尋結果 */
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      line-height: 1.7;
+    }
+
+    /* 浮動新增按鈕 */
+    .fab-add {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 40;
+      border: none;
+      background: var(--torii);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 18px;
+      border-radius: 99px;
+      box-shadow: 0 6px 18px rgba(200, 62, 43, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fab-add:active {
+      transform: scale(0.95);
+    }
+
+    /* 通用彈窗（新增/編輯、備份/還原） */
+    .sheet-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 32, 48, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 560px) {
+      .sheet-modal {
+        align-items: center;
+        padding: 18px;
+      }
+    }
+
+    .sheet-modal.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 18px 26px;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (min-width: 560px) {
+      .sheet-panel {
+        border-radius: 18px;
+      }
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .sheet-close {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    /* 類型切換 */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+
+    .form-label .req {
+      color: var(--torii);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 14px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .form-help {
+      font-size: 11.5px;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .form-error {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--torii-soft);
+      color: #8c2314;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .form-error.show {
+      display: block;
+    }
+
+    .form-preview-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .form-submit-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary-full {
+      flex: 1;
+      border: none;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .btn-export-html {
+      width: 100%;
+      border: none;
+      background: var(--green);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    .backup-section {
+      background: var(--bg-washi);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .backup-section h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--indigo);
+    }
+
+    .backup-section p {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .backup-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .backup-status {
+      display: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .backup-status.ok {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #a6d8bc;
+    }
+
+    .backup-status.err {
+      display: block;
+      background: var(--torii-soft);
+      color: #8c2314;
+      border: 1px solid #e4bbb4;
+    }
+
+    /* Toast 提示 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(12px);
+      background: rgba(20, 40, 66, 0.94);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 99px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 放大出示給店員看 全螢幕 Modal */
+    .staff-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #ffffff;
+      color: #111111;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 20px 28px;
+    }
+
+    .staff-modal.open {
+      display: flex;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-zh-label {
+      font-size: 14px;
+      color: #666;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      border: 1px solid #ccc;
+      background: #f5f5f5;
+      color: #111;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .modal-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 16px 6px;
+    }
+
+    .modal-jp {
+      font-size: clamp(32px, 9vw, 56px);
+      font-weight: 800;
+      color: #000;
+      line-height: 1.35;
+      letter-spacing: 0.5px;
+      word-break: break-word;
+    }
+
+    .modal-sub {
+      margin-top: 14px;
+      font-size: 16px;
+      color: #555;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-play-btn {
+      border: none;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .modal-play-btn.slow {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    /* 頁尾註記 */
+    .app-footer {
+      max-width: 720px;
+      margin: 8px auto 0;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-light);
+      border-top: 1px solid var(--border);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部標題 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="app-badge">2026–2027 冬季自由行隨身卡</div>
+        <button id="btnOpenBackup" class="header-backup-btn" type="button">⚙ 備份／匯出</button>
+      </div>
+      <h1 class="app-title">東京＋越後湯澤 旅遊日文發音速查卡</h1>
+      <p class="app-subtitle">點擊即可播放真實日文發音・支援自訂詞卡・可匯出含自訂詞卡的獨立 HTML</p>
+    </div>
+  </header>
+
+  <!-- 提示條 -->
+  <div id="ttsWarning" class="notice-banner tts-warning" role="alert">
+    目前瀏覽器環境未內建或暫時無法直接播放日文語音，請改用卡片上的「外部聽發音」按鈕開啟 Google 翻譯聆聽，或在手機 Safari／Chrome 開啟此頁。
+  </div>
+  <div id="storageWarning" class="notice-banner storage-warning" role="alert">
+    目前開啟方式限制瀏覽器本機暫存（例如部分手機本機開檔或無痕模式），內建與自訂詞卡仍可正常使用；但關閉前請記得點右上角「⚙ 備份／匯出」下載含自訂詞卡的 HTML 或 JSON 備份。
+  </div>
+  <div id="runtimeError" class="notice-banner runtime-error" role="alert"></div>
+
+  <!-- 黏貼頂部搜尋與分類區 -->
+  <div class="sticky-controls">
+    <div class="controls-inner">
+      <div class="search-row">
+        <div class="search-box">
+          <input id="searchInput" class="search-input" type="search" placeholder="搜尋中文、日文或羅馬拼音（例如：免稅、過敏、廁所）" autocomplete="off">
+          <button id="searchClear" class="search-clear" type="button" aria-label="清除搜尋">✕</button>
+        </div>
+      </div>
+
+      <!-- 若有多個日文語音可切換 -->
+      <div id="voiceSelectWrap" class="voice-select-wrap">
+        <label for="voiceSelect">語音選擇：</label>
+        <select id="voiceSelect" class="voice-select"></select>
+      </div>
+
+      <!-- 分類標籤 -->
+      <nav id="categoryTabs" class="category-tabs" aria-label="句子分類"></nav>
+    </div>
+  </div>
+
+  <!-- 主內容 -->
+  <main class="main-container">
+    <!-- 全部連續試聽控制列 -->
+    <div class="autoplay-bar">
+      <div class="autoplay-info" id="autoplayStatus">
+        共 <strong id="visibleCount">0</strong> 句（當前分類）
+      </div>
+      <div class="autoplay-actions">
+        <button id="btnAutoplayStart" class="mini-btn primary" type="button">▶ 全部連續試聽</button>
+        <button id="btnAutoplayStop" class="mini-btn danger" type="button" style="display:none;">■ 停止連播</button>
+      </div>
+    </div>
+
+    <!-- 發音小訣竅 -->
+    <details class="tips-accordion">
+      <summary>💡 發音小訣竅（唸之前先抓這 4 點）</summary>
+      <div class="tips-body">
+        <ul>
+          <li><strong>長音「ー」</strong>：前一個音多拖一拍（例如 <em>tō</em> 唸「偷ー」，不要太快收掉）。</li>
+          <li><strong>促音「(頓)」</strong>：停半拍、微微卡住喉嚨再吐下一個音（例如 <em>chotto</em> 唸「ㄑㄧㄛ(頓)托」）。</li>
+          <li><strong>結尾 su / shita 輕念氣音</strong>：<em>desu</em> 唸「ㄉㄝ斯」、<em>masu</em> 唸「瑪斯」、<em>deshita</em> 接近「ㄉㄝ-ㄒ-塔」，「斯」只留輕氣音即可。</li>
+          <li><strong>r 不捲舌 / fu 不咬唇</strong>：<code>ra/ri/ru/re/ro</code> 舌尖輕點一下（像拉／利／魯／ㄌㄝ／羅）；<code>fu</code> 是雙唇輕輕吹氣，介於「呼」與 f 之間。</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- 卡片清單容器（預設放靜態提示，JS 啟動後立即替換為詞卡） -->
+    <div id="contentArea">
+      <div class="static-js-warning">
+        <strong>目前這個開啟方式沒有執行互動程式，因此詞卡暫時無法顯示。</strong>
+        這最常發生在「iPhone 檔案 App 快速查看」或「LINE／通訊軟體內建預覽」。<br>
+        請改用 <strong>Android Chrome</strong> 或 <strong>電腦瀏覽器</strong> 直接開啟此 .html 檔；iPhone 用戶請將檔案放上免費靜態網頁空間後以 <strong>Safari</strong> 開啟並加入主畫面。
+      </div>
+    </div>
+  </main>
+
+  <!-- 浮動新增按鈕 -->
+  <button id="fabAdd" class="fab-add" type="button">＋ 新增詞卡</button>
+
+  <!-- 頁尾註記 -->
+  <footer class="app-footer">
+    本工具透過瀏覽器內建語音合成播放日文；若環境無內建日文語音，可點選「外部聽發音」於 Google 翻譯聆聽。<br>
+    自訂詞卡會暫存於目前瀏覽器；若要帶到其他手機或檔案，請點右上角「⚙ 備份／匯出 → 匯出含自訂詞卡的獨立 HTML」。
+  </footer>
+
+  <!-- 新增／編輯詞卡彈窗 -->
+  <div id="editorModal" class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <h3 id="editorTitle" class="sheet-title">新增詞卡</h3>
+        <button id="editorClose" class="sheet-close" type="button">✕ 關閉</button>
+      </div>
+
+      <div id="modeSwitch" class="mode-switch">
+        <button id="modePhraseBtn" class="mode-btn active" type="button">句子詞卡</button>
+        <button id="modeVocabBtn" class="mode-btn" type="button">常用單字</button>
+      </div>
+
+      <div id="formError" class="form-error"></div>
+
+      <form id="editorForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fieldZh">中文意思 <span class="req">*</span></label>
+          <input id="fieldZh" class="form-input" type="text" placeholder="例如：我有預約 / 香菜">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fieldJp">日文（用於顯示與語音朗讀） <span class="req">*</span></label>
+          <input id="fieldJp" class="form-input" type="text" placeholder="例如：予約しています。 / パクチー">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fieldRomaji">羅馬拼音（選填）</label>
+          <input id="fieldRomaji" class="form-input" type="text" placeholder="例如：yoyaku shite imasu">
+        </div>
+
+        <div id="phraseOnlyFields">
+          <div class="form-group">
+            <label class="form-label" for="fieldHint">諧音／注音提示（選填）</label>
+            <input id="fieldHint" class="form-input" type="text" placeholder="例如：ㄧㄛ呀庫 ㄒㄧㄊㄝ 衣瑪斯">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldCat">歸類到</label>
+            <select id="fieldCat" class="form-select">
+              <option value="custom">我的自訂</option>
+              <option value="restaurant">餐廳進門與點餐</option>
+              <option value="universal">萬用與跨年</option>
+              <option value="chinese">詢問中文服務</option>
+              <option value="shopping">逛街與免稅</option>
+              <option value="transit">問路寄物交通</option>
+              <option value="ski">滑雪租裝備</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fieldNote">備註（選填）</label>
+            <input id="fieldNote" class="form-input" type="text" placeholder="例如：進門出示訂位畫面時用">
+          </div>
+        </div>
+
+        <div id="vocabOnlyFields" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="fieldVocabGroup">單字群組（會同步連動替換標籤）</label>
+            <select id="fieldVocabGroup" class="form-select">
+              <option value="food">食材（會自動加入「不加◯◯」「對◯◯過敏」按鈕）</option>
+              <option value="place">地點與設施（會自動加入「◯◯在哪裡？」按鈕）</option>
+              <option value="other">其他自訂單字</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fieldVocabHint">諧音提示（選填，用於替換進句型時顯示）</label>
+            <input id="fieldVocabHint" class="form-input" type="text" placeholder="例如：帕庫七ー">
+          </div>
+        </div>
+
+        <div class="form-preview-row">
+          <button id="btnPreviewNormal" class="action-btn play-normal" style="flex:1;" type="button">▶ 試聽（正常）</button>
+          <button id="btnPreviewSlow" class="action-btn play-slow" style="flex:1;" type="button">🐢 試聽（慢速）</button>
+        </div>
+
+        <div class="form-submit-row">
+          <button id="btnSaveEntry" class="btn-primary-full" type="submit">儲存詞卡</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 備份／還原／匯出獨立 HTML 彈窗 -->
+  <div id="backupModal" class="sheet-modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <h3 id="backupTitle" class="sheet-title">⚙ 備份／還原／匯出 HTML</h3>
+        <button id="backupClose" class="sheet-close" type="button">✕ 關閉</button>
+      </div>
+
+      <div id="backupStatus" class="backup-status"></div>
+
+      <div class="backup-section">
+        <h4>1. 匯出含自訂詞卡的獨立 HTML（推薦）</h4>
+        <p>瀏覽器暫存（localStorage）不會跟著原本的檔案走。點這裡會直接產生一份<strong>把目前所有自訂詞卡與單字寫死在檔案裡</strong>的新 HTML，傳到任何裝置打開都在。</p>
+        <button id="btnExportHtml" class="btn-export-html" type="button">📄 匯出含自訂詞卡的新 HTML</button>
+      </div>
+
+      <div class="backup-section">
+        <h4>2. JSON 備份檔匯出／匯入</h4>
+        <p>適合跨瀏覽器搬移或存到雲端硬碟備份。</p>
+        <div class="backup-btn-row">
+          <button id="btnExportJson" class="mini-btn primary" type="button">⬇ 下載 JSON 備份</button>
+          <label class="mini-btn ghost" style="cursor:pointer;">
+            ⬆ 匯入 JSON（合併）
+            <input id="inputImportJson" type="file" accept=".json,application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+
+      <div class="backup-section">
+        <h4>3. 複製／貼上備份代碼</h4>
+        <p>若在手機或預覽視窗不好下載檔案，可以直接複製或貼上下方 JSON 代碼。</p>
+        <textarea id="backupCodeArea" class="form-textarea" placeholder="貼上先前複製的 JSON 備份代碼..."></textarea>
+        <div class="backup-btn-row" style="margin-top:8px;">
+          <button id="btnCopyBackupCode" class="mini-btn primary" type="button">複製目前代碼</button>
+          <button id="btnImportBackupCode" class="mini-btn ghost" type="button">從代碼合併匯入</button>
+        </div>
+      </div>
+
+      <div class="backup-section" style="margin-bottom:0;">
+        <h4>4. 重設自訂資料</h4>
+        <p>只會清除你自行新增的詞卡與單字，原本 58 句內建詞卡與 15 個單字不受影響。</p>
+        <button id="btnClearCustom" class="action-btn btn-delete" style="width:100%;" type="button">清除全部自訂資料</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 放大出示給店員看 全螢幕 Modal -->
+  <div id="staffModal" class="staff-modal" role="dialog" aria-modal="true" aria-labelledby="modalJp">
+    <div class="modal-top">
+      <span id="modalZh" class="modal-zh-label"></span>
+      <button id="modalClose" class="modal-close" type="button">✕ 關閉</button>
+    </div>
+    <div class="modal-center">
+      <div id="modalJp" class="modal-jp"></div>
+      <div id="modalRomaji" class="modal-sub"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="modalPlayNormal" class="modal-play-btn" type="button">🔊 正常唸給他聽</button>
+      <button id="modalPlaySlow" class="modal-play-btn slow" type="button">🐢 慢速播放</button>
+    </div>
+  </div>
+
+  <!-- 輕提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 內嵌自訂資料（匯出獨立 HTML 時會自動把目前自訂詞卡寫入這裡，避免跨來源遺失） -->
+  <script id="embedded-custom-data" type="application/json">{"version":1,"cards":[],"vocab":[]}</script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         零、全域錯誤攔截與安全儲存層（避免 file:// 或沙盒拋錯導致整頁空白）
+         ========================================================= */
+      var INITIAL_HTML_TEMPLATE = "";
+
+      function showRuntimeError(msg) {
+        var box = document.getElementById("runtimeError");
+        if (box) {
+          box.textContent = "頁面腳本發生錯誤：" + msg + "（請改用 Safari／Chrome 開啟或重新下載檔案）";
+          box.classList.add("show");
+        }
+      }
+
+      window.addEventListener("error", function (ev) {
+        if (ev && ev.message) {
+          showRuntimeError(ev.message);
+        }
+      });
+
+      var STORAGE_KEY = "tokyo_yuzawa_jp_custom_v1";
+      var memoryFallback = null;
+      var storageAvailable = true;
+
+      function testLocalStorage() {
+        try {
+          if (!window.localStorage) return false;
+          var testKey = "__jp_card_test__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      storageAvailable = testLocalStorage();
+
+      function readStorageRaw() {
+        if (storageAvailable) {
+          try {
+            return window.localStorage.getItem(STORAGE_KEY);
+          } catch (e) {
+            storageAvailable = false;
+            var sw = document.getElementById("storageWarning");
+            if (sw) sw.classList.add("show");
+          }
+        }
+        return memoryFallback;
+      }
+
+      function writeStorageRaw(str) {
+        memoryFallback = str;
+        if (storageAvailable) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, str);
+            return true;
+          } catch (e) {
+            storageAvailable = false;
+            var sw = document.getElementById("storageWarning");
+            if (sw) sw.classList.add("show");
+            return false;
+          }
+        }
+        return false;
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function makeId(prefix) {
+        return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
+      /* =========================================================
+         一、內建資料定義（完整保留 58 張詞卡＋15 個單字）
+         ========================================================= */
+      var CATEGORIES = [
+        { id: "all", label: "全部" },
+        { id: "custom", label: "我的自訂" },
+        { id: "restaurant", label: "餐廳進門與點餐" },
+        { id: "universal", label: "萬用與跨年" },
+        { id: "chinese", label: "詢問中文服務" },
+        { id: "shopping", label: "逛街與免稅" },
+        { id: "transit", label: "問路寄物交通" },
+        { id: "ski", label: "滑雪租裝備" },
+        { id: "vocab", label: "常用單字替換" }
+      ];
+
+      var PEOPLE_OPTIONS = [
+        { key: "1", label: "1位", zh: "我們有 1 位", jp: "一人です。", romaji: "hi-to-ri de-su", hint: "希托利 ㄉㄝ斯" },
+        { key: "2", label: "2位", zh: "我們有 2 位", jp: "二人です。", romaji: "fu-ta-ri de-su", hint: "呼塔利 ㄉㄝ斯" },
+        { key: "3", label: "3位", zh: "我們有 3 位", jp: "三人です。", romaji: "san-nin de-su", hint: "桑尼ㄣ ㄉㄝ斯" },
+        { key: "4", label: "4位", zh: "我們有 4 位", jp: "四人です。", romaji: "yo-nin de-su", hint: "ㄧㄛ尼ㄣ ㄉㄝ斯" }
+      ];
+
+      var BASE_FOOD_OPTIONS = [
+        { key: "pork", label: "豬肉", jp: "豚肉", romaji: "bu-ta-ni-ku", hint: "布塔尼庫" },
+        { key: "beef", label: "牛肉", jp: "牛肉", romaji: "gyū-ni-ku", hint: "優ー尼庫（g輕音）" },
+        { key: "shrimp", label: "蝦", jp: "エビ", romaji: "e-bi", hint: "ㄝ比" },
+        { key: "soba", label: "蕎麥", jp: "そば", romaji: "so-ba", hint: "搜巴" },
+        { key: "egg", label: "蛋", jp: "卵", romaji: "ta-ma-go", hint: "塔瑪勾" },
+        { key: "negi", label: "蔥", jp: "ネギ", romaji: "ne-gi", hint: "ㄋㄝギ" },
+        { key: "wasabi", label: "哇沙比", jp: "わさび", romaji: "wa-sa-bi", hint: "哇薩比" },
+        { key: "dairy", label: "奶類", jp: "乳製品", romaji: "nyū-sei-hin", hint: "紐ーㄙㄝー希ㄣ" }
+      ];
+
+      var BASE_PLACE_OPTIONS = [
+        { key: "station", label: "車站", jp: "駅", romaji: "e-ki", hint: "ㄝ基" },
+        { key: "toilet", label: "廁所", jp: "トイレ", romaji: "to-i-re", hint: "托衣ㄌㄝ" },
+        { key: "exit", label: "出口", jp: "出口", romaji: "de-gu-chi", hint: "ㄉㄝ古七" },
+        { key: "locker", label: "投幣置物櫃", jp: "コインロッカー", romaji: "ko-in rok-kā", hint: "口衣ㄣ 囉(頓)卡ー" },
+        { key: "busstop", label: "公車站牌", jp: "バス停", romaji: "ba-su-tei", hint: "巴斯ㄊㄝー" },
+        { key: "salesfloor", label: "賣場櫃位", jp: "売り場", romaji: "u-ri-ba", hint: "屋利巴" }
+      ];
+
+      var SHOE_SIZES = ["22", "22.5", "23", "23.5", "24", "24.5", "25", "25.5", "26", "26.5", "27", "27.5", "28", "28.5", "29"];
+
+      var BUILTIN_CARDS = [
+        // 分類一：餐廳進門與點餐（23 句）
+        { id: "r1", cat: "restaurant", zh: "現在有位子嗎？", jp: "今、入れますか？", romaji: "i-ma, ha-i-re-ma-su ka?", hint: "衣瑪，哈衣ㄌㄝ瑪斯 卡？" },
+        { id: "r2", cat: "restaurant", type: "people", zh: "我們有 1 位", jp: "一人です。", romaji: "hi-to-ri de-su", hint: "希托利 ㄉㄝ斯", note: "可點擊下方標籤切換人數" },
+        { id: "r3", cat: "restaurant", zh: "大概要等多久？", jp: "どのくらい待ちますか？", romaji: "do-no ku-ra-i ma-chi-ma-su ka?", hint: "兜諾 庫拉衣 瑪七瑪斯 卡？" },
+        { id: "r4", cat: "restaurant", zh: "已經截止候位了嗎？", jp: "もう受付は終了しましたか？", romaji: "mō u-ke-tsu-ke wa shū-ryō shi-ma-shi-ta ka?", hint: "莫ー 屋ㄎㄝㄘㄨㄎㄝ 哇 秀ー了ー ㄒㄧ瑪ㄒㄧ塔 卡？" },
+        { id: "r5", cat: "restaurant", zh: "已經賣完了嗎？", jp: "もう売り切れですか？", romaji: "mō u-ri-ki-re de-su ka?", hint: "莫ー 屋利基ㄌㄝ ㄉㄝ斯 卡？" },
+        { id: "r6", cat: "restaurant", zh: "需要預約嗎？", jp: "予約は必要ですか？", romaji: "yo-ya-ku wa hi-tsu-yō de-su ka?", hint: "ㄧㄛ呀庫 哇 希ㄘㄨㄧㄛー ㄉㄝ斯 卡？" },
+        { id: "r7", cat: "restaurant", zh: "最後點餐幾點？", jp: "ラストオーダーは何時ですか？", romaji: "ra-su-to ō-dā wa nan-ji de-su ka?", hint: "拉斯托 歐ー達ー 哇 難吉 ㄉㄝ斯 卡？" },
+        { id: "r8", cat: "restaurant", zh: "可以刷卡嗎？", jp: "カードは使えますか？", romaji: "kā-do wa tsu-ka-e-ma-su ka?", hint: "卡ー兜 哇 ㄘㄨ卡ㄝ瑪斯 卡？" },
+        { id: "r9", cat: "restaurant", zh: "可以刷 Suica／IC 卡嗎？", jp: "ICカードは使えますか？", romaji: "a-i-shī kā-do wa tsu-ka-e-ma-su ka?", hint: "哀ㄒㄧー 卡ー兜 哇 ㄘㄨ卡ㄝ瑪斯 卡？" },
+        { id: "r10", cat: "restaurant", zh: "只能付現金嗎？", jp: "現金のみですか？", romaji: "gen-kin no-mi de-su ka?", hint: "ㄍㄝㄣ基ㄣ 諾咪 ㄉㄝ斯 卡？" },
+        { id: "r11", cat: "restaurant", zh: "有收開胃菜費／座位費嗎？", jp: "お通しや席料はありますか？", romaji: "o-tō-shi ya se-ki-ryō wa a-ri-ma-su ka?", hint: "歐偷ーㄒㄧ 呀 ㄙㄝ基了ー 哇 阿利瑪斯 卡？", note: "居酒屋晚餐時段常見" },
+        { id: "r12", cat: "restaurant", zh: "需要每人點一樣嗎？", jp: "一人一品必要ですか？", romaji: "hi-to-ri ip-pin hi-tsu-yō de-su ka?", hint: "希托利 衣(頓)批ㄣ 希ㄘㄨㄧㄛー ㄉㄝ斯 卡？" },
+        { id: "r13", cat: "restaurant", zh: "我要內用", jp: "ここで食べます。", romaji: "ko-ko de ta-be-ma-su", hint: "口口 ㄉㄝ 塔ㄅㄝ瑪斯" },
+        { id: "r14", cat: "restaurant", zh: "我要外帶", jp: "持ち帰りでお願いします。", romaji: "mo-chi-ka-e-ri de o-ne-ga-i-shi-ma-su", hint: "莫七卡ㄝ利 ㄉㄝ 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+        { id: "r15", cat: "restaurant", zh: "有英文或附照片菜單嗎？", jp: "英語か写真付きのメニューはありますか？", romaji: "ei-go ka sha-shin-tsu-ki no me-nyū wa a-ri-ma-su ka?", hint: "ㄝー勾 卡 夏ㄒㄧㄣㄘㄨ基 諾 ㄇㄝ紐ー 哇 阿利瑪斯 卡？" },
+        { id: "r16", cat: "restaurant", zh: "推薦哪一道？", jp: "おすすめは何ですか？", romaji: "o-su-su-me wa nan de-su ka?", hint: "歐斯斯ㄇㄝ 哇 難 ㄉㄝ斯 卡？" },
+        { id: "r17", cat: "restaurant", type: "food_no", zh: "可以不加 豬肉 嗎？", jp: "豚肉抜きでできますか？", romaji: "bu-ta-ni-ku nu-ki de de-ki-ma-su ka?", hint: "布塔尼庫 奴基 ㄉㄝ ㄉㄝ基瑪斯 卡？", note: "點選下方食材標籤可即時替換（新增食材也會連動出現在這裡）" },
+        { id: "r18", cat: "restaurant", type: "food_allergy", zh: "我對 蝦 過敏", jp: "エビアレルギーがあります。", romaji: "e-bi a-re-ru-gī ga a-ri-ma-su", hint: "ㄝ比 阿ㄌㄝ魯ギー 嘎 阿利瑪斯", note: "攸關安全建議放大出示日文確認（新增食材也會連動出現在這裡）" },
+        { id: "r19", cat: "restaurant", zh: "請幫我加熱（超商）", jp: "温めてください。", romaji: "a-ta-ta-me-te ku-da-sa-i", hint: "阿塔塔ㄇㄝㄊㄝ 庫達賽" },
+        { id: "r20", cat: "restaurant", zh: "請給我筷子", jp: "お箸をください。", romaji: "o-ha-shi o ku-da-sa-i", hint: "歐哈ㄒㄧ 歐 庫達賽" },
+        { id: "r21", cat: "restaurant", zh: "請給我湯匙", jp: "スプーンをください。", romaji: "su-pūn o ku-da-sa-i", hint: "斯噗ーㄣ 歐 庫達賽" },
+        { id: "r22", cat: "restaurant", zh: "麻煩結帳（餐廳）", jp: "お会計お願いします。", romaji: "o-ka-i-ke-i o-ne-ga-i-shi-ma-su", hint: "歐凱ㄎㄝー 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+        { id: "r23", cat: "restaurant", zh: "我吃飽了（離開時）", jp: "ごちそうさまでした。", romaji: "go-chi-sō-sa-ma de-shi-ta", hint: "勾七搜ー薩瑪 ㄉㄝㄒ塔" },
+
+        // 分類二：萬用與跨年（8 句）
+        { id: "u1", cat: "universal", zh: "不好意思／請問／借過", jp: "すみません", romaji: "su-mi-ma-sen", hint: "斯咪瑪ㄙㄝㄣ" },
+        { id: "u2", cat: "universal", zh: "謝謝（禮貌）", jp: "ありがとうございます", romaji: "a-ri-ga-tō go-za-i-ma-su", hint: "阿利嘎偷ー 勾札衣瑪斯" },
+        { id: "u3", cat: "universal", zh: "麻煩你／拜託你", jp: "お願いします", romaji: "o-ne-ga-i-shi-ma-su", hint: "歐ㄋㄝ嘎衣 ㄒㄧ瑪斯" },
+        { id: "u4", cat: "universal", zh: "沒關係／不用了", jp: "大丈夫です", romaji: "da-i-jō-bu de-su", hint: "達衣ㄐㄧㄛー布 ㄉㄝ斯" },
+        { id: "u5", cat: "universal", zh: "我不懂日文", jp: "日本語が分かりません", romaji: "ni-hon-go ga wa-ka-ri-ma-sen", hint: "尼轟勾 嘎 哇卡利瑪ㄙㄝㄣ" },
+        { id: "u6", cat: "universal", zh: "請稍等一下", jp: "ちょっと待ってください", romaji: "chot-to mat-te ku-da-sa-i", hint: "ㄑㄧㄛ(頓)托 瑪(頓)ㄊㄝ 庫達賽" },
+        { id: "u7", cat: "universal", zh: "祝您有個好年（12/31 前）", jp: "良いお年を", romaji: "yo-i o-to-shi o", hint: "ㄧㄛ衣 歐托ㄒㄧ 歐" },
+        { id: "u8", cat: "universal", zh: "新年快樂（1/1 起）", jp: "明けましておめでとうございます", romaji: "a-ke-ma-shi-te o-me-de-tō go-za-i-ma-su", hint: "阿ㄎㄝ瑪ㄒㄧㄊㄝ 歐ㄇㄝㄉㄝ偷ー 勾札衣瑪斯" },
+
+        // 分類三：詢問中文服務（8 句）
+        { id: "c1", cat: "chinese", zh: "有會說中文的店員嗎？", jp: "中国語を話せるスタッフはいますか？", romaji: "chū-go-ku-go o ha-na-se-ru su-taf-fu wa i-ma-su ka?", hint: "丘ー勾庫勾 歐 哈那ㄙㄝ魯 斯塔(頓)呼 哇 衣瑪斯 卡？" },
+        { id: "c2", cat: "chinese", zh: "有提供中文服務嗎？", jp: "中国語対応はありますか？", romaji: "chū-go-ku-go ta-i-ō wa a-ri-ma-su ka?", hint: "丘ー勾庫勾 塔衣歐ー 哇 阿利瑪斯 卡？" },
+        { id: "c3", cat: "chinese", zh: "您會說中文嗎？", jp: "すみません、中国語は話せますか？", romaji: "su-mi-ma-sen, chū-go-ku-go wa ha-na-se-ma-su ka?", hint: "斯咪瑪ㄙㄝㄣ，丘ー勾庫勾 哇 哈那ㄙㄝ瑪斯 卡？" },
+        { id: "c4", cat: "chinese", zh: "有中文菜單嗎？", jp: "中国語のメニューはありますか？", romaji: "chū-go-ku-go no me-nyū wa a-ri-ma-su ka?", hint: "丘ー勾庫勾 諾 ㄇㄝ紐ー 哇 阿利瑪斯 卡？" },
+        { id: "c5", cat: "chinese", zh: "有繁體中文菜單嗎？", jp: "繁体字のメニューはありますか？", romaji: "han-ta-i-ji no me-nyū wa a-ri-ma-su ka?", hint: "漢塔衣吉 諾 ㄇㄝ紐ー 哇 阿利瑪斯 卡？" },
+        { id: "c6", cat: "chinese", zh: "可以切換成中文嗎？", jp: "中国語に切り替えられますか？", romaji: "chū-go-ku-go ni ki-ri-ka-e-ra-re-ma-su ka?", hint: "丘ー勾庫勾 尼 基利卡ㄝ拉ㄌㄝ瑪斯 卡？" },
+        { id: "c7", cat: "chinese", zh: "可以用翻譯 App 溝通嗎？", jp: "翻訳アプリを使ってもいいですか？", romaji: "hon-ya-ku a-pu-ri o tsu-kat-te mo i-i de-su ka?", hint: "轟呀庫 阿噗利 歐 ㄘㄨ卡(頓)ㄊㄝ 莫 衣衣 ㄉㄝ斯 卡？" },
+        { id: "c8", cat: "chinese", zh: "會說普通話／國語嗎？", jp: "北京語は話せますか？", romaji: "pe-kin-go wa ha-na-se-ma-su ka?", hint: "ㄆㄝ基ㄣ勾 哇 哈那ㄙㄝ瑪斯 卡？" },
+
+        // 分類四：逛街與免稅（9 句）
+        { id: "s1", cat: "shopping", zh: "我要辦免稅手續", jp: "免税手続きをお願いします。", romaji: "men-zei te-tsu-zu-ki o o-ne-ga-i-shi-ma-su", hint: "ㄇㄝㄣㄗㄝー ㄊㄝㄘㄨ滋基 歐 歐ㄋㄝ嘎衣ㄒㄧ瑪斯", note: "2026/11/1 起改採先付含稅、離境後退稅制" },
+        { id: "s2", cat: "shopping", zh: "免稅櫃台在哪裡？", jp: "免税カウンターはどこですか？", romaji: "men-zei ka-un-tā wa do-ko de-su ka?", hint: "ㄇㄝㄣㄗㄝー 卡溫塔ー 哇 兜口 ㄉㄝ斯 卡？" },
+        { id: "s3", cat: "shopping", zh: "可以試穿嗎？", jp: "試着できますか？", romaji: "shi-cha-ku de-ki-ma-su ka?", hint: "ㄒㄧ恰庫 ㄉㄝ基瑪斯 卡？" },
+        { id: "s4", cat: "shopping", zh: "有其他尺寸嗎？", jp: "他のサイズはありますか？", romaji: "ho-ka no sa-i-zu wa a-ri-ma-su ka?", hint: "齁卡 諾 賽滋 哇 阿利瑪斯 卡？" },
+        { id: "s5", cat: "shopping", zh: "多少錢？", jp: "いくらですか？", romaji: "i-ku-ra de-su ka?", hint: "衣庫拉 ㄉㄝ斯 卡？" },
+        { id: "s6", cat: "shopping", zh: "要袋子", jp: "袋をお願いします。", romaji: "fu-ku-ro o o-ne-ga-i-shi-ma-su", hint: "呼庫羅 歐 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+        { id: "s7", cat: "shopping", zh: "不用袋子", jp: "袋はいりません。", romaji: "fu-ku-ro wa i-ri-ma-sen", hint: "呼庫羅 哇 衣利瑪ㄙㄝㄣ" },
+        { id: "s8", cat: "shopping", zh: "分開結帳", jp: "別々でお願いします。", romaji: "be-tsu-be-tsu de o-ne-ga-i-shi-ma-su", hint: "ㄅㄝㄘㄨㄅㄝㄘㄨ ㄉㄝ 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+        { id: "s9", cat: "shopping", zh: "一起結帳", jp: "一緒にお願いします。", romaji: "is-sho ni o-ne-ga-i-shi-ma-su", hint: "衣(頓)ㄒㄧㄛ 尼 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+
+        // 分類五：問路、寄物與交通（6 句）
+        { id: "t1", cat: "transit", type: "place", zh: "廁所 在哪裡？", jp: "トイレはどこですか？", romaji: "to-i-re wa do-ko de-su ka?", hint: "托衣ㄌㄝ 哇 兜口 ㄉㄝ斯 卡？", note: "點選下方地點標籤可即時替換（新增地點也會連動出現在這裡）" },
+        { id: "t2", cat: "transit", zh: "可以幫我寄放行李嗎？", jp: "荷物を預かってもらえますか？", romaji: "ni-mo-tsu o a-zu-kat-te mo-ra-e-ma-su ka?", hint: "尼莫ㄘㄨ 歐 阿滋卡(頓)ㄊㄝ 莫拉ㄝ瑪斯 卡？" },
+        { id: "t3", cat: "transit", zh: "我要買一日券", jp: "一日乗車券をください。", romaji: "i-chi-ni-chi jō-sha-ken o ku-da-sa-i", hint: "衣七尼七 ㄐㄧㄛー夏ㄎㄝㄣ 歐 庫達賽" },
+        { id: "t4", cat: "transit", zh: "自由席", jp: "自由席", romaji: "ji-yū-se-ki", hint: "吉優ーㄙㄝ基" },
+        { id: "t5", cat: "transit", zh: "指定席", jp: "指定席", romaji: "shi-te-i-se-ki", hint: "ㄒㄧㄊㄝーㄙㄝ基" },
+        { id: "t6", cat: "transit", zh: "幫我儲值（指著 IC 卡）", jp: "チャージお願いします。", romaji: "chā-ji o-ne-ga-i-shi-ma-su", hint: "恰ー吉 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+
+        // 分類六：越後湯澤滑雪租裝備（4 句）
+        { id: "k1", cat: "ski", zh: "我要租裝備", jp: "レンタルをお願いします。", romaji: "ren-ta-ru o o-ne-ga-i-shi-ma-su", hint: "ㄌㄝㄣ塔魯 歐 歐ㄋㄝ嘎衣ㄒㄧ瑪斯" },
+        { id: "k2", cat: "ski", type: "shoe_size", zh: "我的腳尺寸是 26 公分", jp: "足のサイズは26センチです。", romaji: "a-shi no sa-i-zu wa 26 sen-chi de-su", hint: "阿ㄒㄧ 諾 賽滋 哇 26 ㄙㄝㄣ七 ㄉㄝ斯", note: "可於下方選單切換雪鞋尺寸" },
+        { id: "k3", cat: "ski", zh: "有點緊", jp: "ちょっときついです。", romaji: "chot-to ki-tsu-i de-su", hint: "ㄑㄧㄛ(頓)托 基ㄘㄨ衣 ㄉㄝ斯" },
+        { id: "k4", cat: "ski", zh: "有點鬆", jp: "ちょっと緩いです。", romaji: "chot-to yu-ru-i de-su", hint: "ㄑㄧㄛ(頓)托 優魯衣 ㄉㄝ斯" }
+      ];
+
+      var BUILTIN_VOCAB_GROUPS = [
+        {
+          id: "food",
+          title: "食材（點擊即可單獨發音）",
+          items: [
+            { zh: "豚肉（豬肉）", jp: "豚肉", romaji: "buta-niku" },
+            { zh: "牛肉", jp: "牛肉", romaji: "gyū-niku" },
+            { zh: "雞肉", jp: "鶏肉", romaji: "tori-niku" },
+            { zh: "蝦", jp: "エビ", romaji: "ebi" },
+            { zh: "蕎麥", jp: "そば", romaji: "soba" },
+            { zh: "蛋", jp: "卵", romaji: "tamago" },
+            { zh: "蔥", jp: "ネギ", romaji: "negi" },
+            { zh: "哇沙比", jp: "わさび", romaji: "wasabi" },
+            { zh: "乳製品", jp: "乳製品", romaji: "nyū-sei-hin" }
+          ]
+        },
+        {
+          id: "place",
+          title: "地點與設施（點擊即可單獨發音）",
+          items: [
+            { zh: "車站", jp: "駅", romaji: "eki" },
+            { zh: "廁所", jp: "トイレ", romaji: "toire" },
+            { zh: "出口", jp: "出口", romaji: "deguchi" },
+            { zh: "投幣置物櫃", jp: "コインロッカー", romaji: "koin rokkā" },
+            { zh: "公車站牌", jp: "バス停", romaji: "basutei" },
+            { zh: "賣場櫃位", jp: "売り場", romaji: "uriba" }
+          ]
+        }
+      ];
+
+      /* =========================================================
+         二、狀態與自訂資料載入／儲存（同時支援內嵌資料＋localStorage）
+         ========================================================= */
+      var state = {
+        activeCategory: "all",
+        searchQuery: "",
+        peopleKey: "1",
+        foodNoKey: "pork",
+        foodAllergyKey: "shrimp",
+        placeKey: "toilet",
+        shoeSize: "26",
+        jaVoices: [],
+        selectedVoiceURI: "",
+        ttsAvailable: true,
+        playingId: null,
+        playingRate: null,
+        isAutoplaying: false,
+        autoplayQueue: [],
+        autoplayIndex: 0,
+        customCards: [],
+        customVocab: [],
+        deletedEmbeddedIds: [],
+        editingMode: "phrase",
+        editingId: null,
+        pendingDeleteId: null,
+        pendingDeleteTimer: null,
+        clearConfirming: false,
+        clearTimer: null
+      };
+
+      function sanitizeCustomData(raw) {
+        var out = { cards: [], vocab: [], deletedEmbeddedIds: [] };
+        if (!raw || typeof raw !== "object") return out;
+        if (Array.isArray(raw.cards)) {
+          raw.cards.forEach(function (c) {
+            if (!c || typeof c !== "object") return;
+            var zh = String(c.zh || "").trim();
+            var jp = String(c.jp || "").trim();
+            if (!zh || !jp) return;
+            out.cards.push({
+              id: String(c.id || makeId("cc")),
+              cat: String(c.cat || "custom"),
+              zh: zh,
+              jp: jp,
+              romaji: String(c.romaji || "").trim(),
+              hint: String(c.hint || "").trim(),
+              note: String(c.note || "").trim(),
+              isCustom: true,
+              updatedAt: Number(c.updatedAt) || 0
+            });
+          });
+        }
+        if (Array.isArray(raw.vocab)) {
+          raw.vocab.forEach(function (v) {
+            if (!v || typeof v !== "object") return;
+            var zh = String(v.zh || "").trim();
+            var jp = String(v.jp || "").trim();
+            if (!zh || !jp) return;
+            var grp = (v.group === "food" || v.group === "place") ? v.group : "other";
+            out.vocab.push({
+              id: String(v.id || makeId("cv")),
+              group: grp,
+              zh: zh,
+              jp: jp,
+              romaji: String(v.romaji || "").trim(),
+              hint: String(v.hint || "").trim(),
+              isCustom: true,
+              updatedAt: Number(v.updatedAt) || 0
+            });
+          });
+        }
+        if (Array.isArray(raw.deletedEmbeddedIds)) {
+          raw.deletedEmbeddedIds.forEach(function (id) {
+            if (typeof id === "string" && id) out.deletedEmbeddedIds.push(id);
+          });
+        }
+        return out;
+      }
+
+      function readEmbeddedData() {
+        try {
+          var el = document.getElementById("embedded-custom-data");
+          if (!el) return sanitizeCustomData(null);
+          var txt = (el.textContent || "").trim();
+          if (!txt) return sanitizeCustomData(null);
+          return sanitizeCustomData(JSON.parse(txt));
+        } catch (e) {
+          return sanitizeCustomData(null);
+        }
+      }
+
+      function mergeById(baseArr, localArr, deletedSet) {
+        var map = {};
+        var order = [];
+        baseArr.forEach(function (item) {
+          if (deletedSet[item.id]) return;
+          map[item.id] = item;
+          order.push(item.id);
+        });
+        localArr.forEach(function (item) {
+          if (!map[item.id]) order.push(item.id);
+          map[item.id] = item;
+        });
+        var result = [];
+        order.forEach(function (id) {
+          result.push(map[id]);
+        });
+        return result;
+      }
+
+      function loadAllCustomData() {
+        var embedded = readEmbeddedData();
+        var local = sanitizeCustomData(null);
+        var rawLocal = readStorageRaw();
+        if (rawLocal) {
+          try {
+            local = sanitizeCustomData(JSON.parse(rawLocal));
+          } catch (e) {
+            local = sanitizeCustomData(null);
+          }
+        }
+        var deletedSet = {};
+        local.deletedEmbeddedIds.forEach(function (id) { deletedSet[id] = true; });
+        state.deletedEmbeddedIds = local.deletedEmbeddedIds.slice();
+        state.customCards = mergeById(embedded.cards, local.cards, deletedSet);
+        state.customVocab = mergeById(embedded.vocab, local.vocab, deletedSet);
+      }
+
+      function saveCustomData() {
+        var payload = {
+          version: 1,
+          cards: state.customCards,
+          vocab: state.customVocab,
+          deletedEmbeddedIds: state.deletedEmbeddedIds
+        };
+        return writeStorageRaw(JSON.stringify(payload));
+      }
+
+      function getAllCards() {
+        return BUILTIN_CARDS.concat(state.customCards);
+      }
+
+      function getFoodOptions() {
+        var extras = [];
+        state.customVocab.forEach(function (v) {
+          if (v.group === "food") {
+            extras.push({
+              key: v.id,
+              label: v.zh,
+              jp: v.jp,
+              romaji: v.romaji || v.jp,
+              hint: v.hint || v.romaji || v.jp,
+              isCustom: true
+            });
+          }
+        });
+        return BASE_FOOD_OPTIONS.concat(extras);
+      }
+
+      function getPlaceOptions() {
+        var extras = [];
+        state.customVocab.forEach(function (v) {
+          if (v.group === "place") {
+            extras.push({
+              key: v.id,
+              label: v.zh,
+              jp: v.jp,
+              romaji: v.romaji || v.jp,
+              hint: v.hint || v.romaji || v.jp,
+              isCustom: true
+            });
+          }
+        });
+        return BASE_PLACE_OPTIONS.concat(extras);
+      }
+
+      function getVocabGroups() {
+        var foodItems = BUILTIN_VOCAB_GROUPS[0].items.slice();
+        var placeItems = BUILTIN_VOCAB_GROUPS[1].items.slice();
+        var otherItems = [];
+
+        state.customVocab.forEach(function (v) {
+          if (v.group === "food") foodItems.push(v);
+          else if (v.group === "place") placeItems.push(v);
+          else otherItems.push(v);
+        });
+
+        var groups = [
+          { id: "food", title: BUILTIN_VOCAB_GROUPS[0].title, items: foodItems },
+          { id: "place", title: BUILTIN_VOCAB_GROUPS[1].title, items: placeItems }
+        ];
+        if (otherItems.length > 0) {
+          groups.push({ id: "other", title: "其他自訂單字（點擊即可單獨發音）", items: otherItems });
+        }
+        return groups;
+      }
+
+      function getTotalVocabCount() {
+        return BUILTIN_VOCAB_GROUPS[0].items.length + BUILTIN_VOCAB_GROUPS[1].items.length + state.customVocab.length;
+      }
+
+      function getCustomTotalCount() {
+        return state.customCards.length + state.customVocab.length;
+      }
+
+      /* =========================================================
+         三、DOM 參照
+         ========================================================= */
+      var ttsWarning = document.getElementById("ttsWarning");
+      var storageWarning = document.getElementById("storageWarning");
+      var searchInput = document.getElementById("searchInput");
+      var searchClear = document.getElementById("searchClear");
+      var voiceSelectWrap = document.getElementById("voiceSelectWrap");
+      var voiceSelect = document.getElementById("voiceSelect");
+      var categoryTabs = document.getElementById("categoryTabs");
+      var contentArea = document.getElementById("contentArea");
+      var visibleCount = document.getElementById("visibleCount");
+      var btnAutoplayStart = document.getElementById("btnAutoplayStart");
+      var btnAutoplayStop = document.getElementById("btnAutoplayStop");
+
+      var staffModal = document.getElementById("staffModal");
+      var modalZh = document.getElementById("modalZh");
+      var modalJp = document.getElementById("modalJp");
+      var modalRomaji = document.getElementById("modalRomaji");
+      var modalClose = document.getElementById("modalClose");
+      var modalPlayNormal = document.getElementById("modalPlayNormal");
+      var modalPlaySlow = document.getElementById("modalPlaySlow");
+      var modalCurrentSpeakText = "";
+
+      var fabAdd = document.getElementById("fabAdd");
+      var editorModal = document.getElementById("editorModal");
+      var editorTitle = document.getElementById("editorTitle");
+      var editorClose = document.getElementById("editorClose");
+      var modeSwitch = document.getElementById("modeSwitch");
+      var modePhraseBtn = document.getElementById("modePhraseBtn");
+      var modeVocabBtn = document.getElementById("modeVocabBtn");
+      var phraseOnlyFields = document.getElementById("phraseOnlyFields");
+      var vocabOnlyFields = document.getElementById("vocabOnlyFields");
+      var editorForm = document.getElementById("editorForm");
+      var formError = document.getElementById("formError");
+      var fieldZh = document.getElementById("fieldZh");
+      var fieldJp = document.getElementById("fieldJp");
+      var fieldRomaji = document.getElementById("fieldRomaji");
+      var fieldHint = document.getElementById("fieldHint");
+      var fieldCat = document.getElementById("fieldCat");
+      var fieldNote = document.getElementById("fieldNote");
+      var fieldVocabGroup = document.getElementById("fieldVocabGroup");
+      var fieldVocabHint = document.getElementById("fieldVocabHint");
+      var btnPreviewNormal = document.getElementById("btnPreviewNormal");
+      var btnPreviewSlow = document.getElementById("btnPreviewSlow");
+      var btnSaveEntry = document.getElementById("btnSaveEntry");
+
+      var btnOpenBackup = document.getElementById("btnOpenBackup");
+      var backupModal = document.getElementById("backupModal");
+      var backupClose = document.getElementById("backupClose");
+      var backupStatus = document.getElementById("backupStatus");
+      var btnExportHtml = document.getElementById("btnExportHtml");
+      var btnExportJson = document.getElementById("btnExportJson");
+      var inputImportJson = document.getElementById("inputImportJson");
+      var backupCodeArea = document.getElementById("backupCodeArea");
+      var btnCopyBackupCode = document.getElementById("btnCopyBackupCode");
+      var btnImportBackupCode = document.getElementById("btnImportBackupCode");
+      var btnClearCustom = document.getElementById("btnClearCustom");
+
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2400);
+      }
+
+      /* =========================================================
+         四、Web Speech API 初始化與發音控制
+         ========================================================= */
+      function initVoices() {
+        if (!("speechSynthesis" in window)) {
+          state.ttsAvailable = false;
+          ttsWarning.classList.add("show");
+          return;
+        }
+        try {
+          var allVoices = window.speechSynthesis.getVoices() || [];
+          var jaVoices = allVoices.filter(function (v) {
+            return v.lang && v.lang.toLowerCase().indexOf("ja") === 0;
+          });
+          state.jaVoices = jaVoices;
+
+          if (allVoices.length > 0 && jaVoices.length === 0) {
+            state.ttsAvailable = false;
+            ttsWarning.classList.add("show");
+          } else if (jaVoices.length > 0) {
+            state.ttsAvailable = true;
+            ttsWarning.classList.remove("show");
+            if (!state.selectedVoiceURI) {
+              state.selectedVoiceURI = jaVoices[0].voiceURI;
+            }
+          }
+
+          if (jaVoices.length > 1) {
+            voiceSelect.innerHTML = "";
+            jaVoices.forEach(function (v) {
+              var opt = document.createElement("option");
+              opt.value = v.voiceURI;
+              opt.textContent = v.name + (v.localService ? "（本機）" : "");
+              if (v.voiceURI === state.selectedVoiceURI) opt.selected = true;
+              voiceSelect.appendChild(opt);
+            });
+            voiceSelectWrap.classList.add("show");
+          } else {
+            voiceSelectWrap.classList.remove("show");
+          }
+        } catch (err) {
+          state.ttsAvailable = false;
+          ttsWarning.classList.add("show");
+        }
+      }
+
+      voiceSelect.addEventListener("change", function () {
+        state.selectedVoiceURI = this.value;
+      });
+
+      function stopSpeech(stopAuto) {
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+        state.playingId = null;
+        state.playingRate = null;
+        if (stopAuto) {
+          state.isAutoplaying = false;
+          state.autoplayQueue = [];
+          state.autoplayIndex = 0;
+          btnAutoplayStart.style.display = "inline-flex";
+          btnAutoplayStop.style.display = "none";
+        }
+        updatePlayingUI();
+      }
+
+      function speakText(text, rate, id, onEndCallback) {
+        if (!rate) rate = 1.0;
+        if (!("speechSynthesis" in window)) {
+          ttsWarning.classList.add("show");
+          return;
+        }
+        if (id && state.playingId === id && state.playingRate === rate && !onEndCallback) {
+          stopSpeech(true);
+          return;
+        }
+
+        stopSpeech(false);
+        var utter;
+        try {
+          utter = new SpeechSynthesisUtterance(text);
+        } catch (e) {
+          ttsWarning.classList.add("show");
+          return;
+        }
+        utter.lang = "ja-JP";
+        utter.rate = rate;
+        if (state.jaVoices.length > 0 && state.selectedVoiceURI) {
+          for (var i = 0; i < state.jaVoices.length; i++) {
+            if (state.jaVoices[i].voiceURI === state.selectedVoiceURI) {
+              utter.voice = state.jaVoices[i];
+              break;
+            }
+          }
+        }
+
+        state.playingId = id || null;
+        state.playingRate = rate;
+        updatePlayingUI();
+
+        utter.onend = function () {
+          state.playingId = null;
+          state.playingRate = null;
+          updatePlayingUI();
+          if (typeof onEndCallback === "function") onEndCallback();
+        };
+
+        utter.onerror = function () {
+          state.playingId = null;
+          state.playingRate = null;
+          updatePlayingUI();
+          if (!state.isAutoplaying) {
+            ttsWarning.classList.add("show");
+          }
+        };
+
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          ttsWarning.classList.add("show");
+        }
+      }
+
+      function updatePlayingUI() {
+        var cards = document.querySelectorAll(".phrase-card");
+        for (var i = 0; i < cards.length; i++) {
+          var el = cards[i];
+          var cid = el.getAttribute("data-card-id");
+          var isCardPlaying = state.playingId === cid;
+          el.classList.toggle("playing", isCardPlaying);
+          var normalBtn = el.querySelector(".play-normal");
+          var slowBtn = el.querySelector(".play-slow");
+          if (normalBtn) {
+            var activeN = isCardPlaying && state.playingRate === 1.0;
+            normalBtn.classList.toggle("is-playing", activeN);
+            normalBtn.textContent = activeN ? "■ 停止" : "▶ 正常";
+          }
+          if (slowBtn) {
+            var activeS = isCardPlaying && state.playingRate === 0.65;
+            slowBtn.classList.toggle("is-playing", activeS);
+            slowBtn.textContent = activeS ? "■ 停止" : "🐢 慢速";
+          }
+        }
+
+        var vbtns = document.querySelectorAll(".vocab-btn");
+        for (var j = 0; j < vbtns.length; j++) {
+          var v = vbtns[j];
+          var vid = v.getAttribute("data-vocab-id");
+          v.classList.toggle("is-playing", state.playingId === vid);
+        }
+      }
+
+      /* =========================================================
+         五、取得卡片即時內容（處理動態替換）
+         ========================================================= */
+      function findByKey(list, key) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].key === key) return list[i];
+        }
+        return list[0];
+      }
+
+      function cloneObj(o) {
+        var r = {};
+        for (var k in o) {
+          if (Object.prototype.hasOwnProperty.call(o, k)) r[k] = o[k];
+        }
+        return r;
+      }
+
+      function getResolvedCard(card) {
+        var res = cloneObj(card);
+        if (card.type === "people") {
+          var pOpt = findByKey(PEOPLE_OPTIONS, state.peopleKey);
+          res.zh = pOpt.zh;
+          res.jp = pOpt.jp;
+          res.romaji = pOpt.romaji;
+          res.hint = pOpt.hint;
+          res.speakText = pOpt.jp;
+          return res;
+        }
+        if (card.type === "food_no") {
+          var fOpts1 = getFoodOptions();
+          var f1 = findByKey(fOpts1, state.foodNoKey);
+          state.foodNoKey = f1.key;
+          var jp1 = f1.jp + "抜きでできますか？";
+          res.zh = "可以不加 " + f1.label + " 嗎？";
+          res.jp = jp1;
+          res.romaji = f1.romaji + " nu-ki de de-ki-ma-su ka?";
+          res.hint = f1.hint + " 奴基 ㄉㄝ ㄉㄝ基瑪斯 卡？";
+          res.speakText = jp1;
+          return res;
+        }
+        if (card.type === "food_allergy") {
+          var fOpts2 = getFoodOptions();
+          var f2 = findByKey(fOpts2, state.foodAllergyKey);
+          state.foodAllergyKey = f2.key;
+          var jp2 = f2.jp + "アレルギーがあります。";
+          res.zh = "我對 " + f2.label + " 過敏";
+          res.jp = jp2;
+          res.romaji = f2.romaji + " a-re-ru-gī ga a-ri-ma-su";
+          res.hint = f2.hint + " 阿ㄌㄝ魯ギー 嘎 阿利瑪斯";
+          res.speakText = jp2;
+          return res;
+        }
+        if (card.type === "place") {
+          var plOpts = getPlaceOptions();
+          var pl = findByKey(plOpts, state.placeKey);
+          state.placeKey = pl.key;
+          var jp3 = pl.jp + "はどこですか？";
+          res.zh = pl.label + " 在哪裡？";
+          res.jp = jp3;
+          res.romaji = pl.romaji + " wa do-ko de-su ka?";
+          res.hint = pl.hint + " 哇 兜口 ㄉㄝ斯 卡？";
+          res.speakText = jp3;
+          return res;
+        }
+        if (card.type === "shoe_size") {
+          var sz = state.shoeSize;
+          var jp4 = "足のサイズは" + sz + "センチです。";
+          res.zh = "我的腳尺寸是 " + sz + " 公分";
+          res.jp = jp4;
+          res.romaji = "a-shi no sa-i-zu wa " + sz + " sen-chi de-su";
+          res.hint = "阿ㄒㄧ 諾 賽滋 哇 " + sz + " ㄙㄝㄣ七 ㄉㄝ斯";
+          res.speakText = jp4;
+          return res;
+        }
+        res.speakText = card.jp;
+        return res;
+      }
+
+      /* =========================================================
+         六、複製文字工具（相容 iFrame 與手機）
+         ========================================================= */
+      function copyText(text, btn) {
+        function markCopied() {
+          if (!btn) {
+            showToast("已複製到剪貼簿");
+            return;
+          }
+          var original = btn.textContent;
+          btn.classList.add("copied");
+          btn.textContent = "✓ 已複製";
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            btn.textContent = original;
+          }, 1300);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+            fallbackCopy(text, markCopied);
+          });
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          if (cb) cb();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* =========================================================
+         七、渲染分類標籤與卡片內容
+         ========================================================= */
+      function findCategoryLabel(catId) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === catId) return CATEGORIES[i].label;
+        }
+        return "";
+      }
+
+      function renderCategoryTabs() {
+        categoryTabs.innerHTML = "";
+        var customCount = getCustomTotalCount();
+        CATEGORIES.forEach(function (cat) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cat-tab" + (state.activeCategory === cat.id ? " active" : "");
+          if (cat.id === "custom") {
+            btn.innerHTML = escapeHtml(cat.label) + (customCount > 0 ? ' <span class="tab-badge">' + customCount + "</span>" : "");
+          } else {
+            btn.textContent = cat.label;
+          }
+          btn.addEventListener("click", function () {
+            stopSpeech(true);
+            state.activeCategory = cat.id;
+            renderCategoryTabs();
+            renderContent();
+          });
+          categoryTabs.appendChild(btn);
+        });
+      }
+
+      function getFilteredCards() {
+        var q = state.searchQuery.trim().toLowerCase();
+        var all = getAllCards();
+        return all.filter(function (raw) {
+          if (state.activeCategory === "vocab") return false;
+          if (state.activeCategory === "custom") {
+            if (!raw.isCustom) return false;
+          } else if (state.activeCategory !== "all" && raw.cat !== state.activeCategory) {
+            return false;
+          }
+          if (!q) return true;
+          var c = getResolvedCard(raw);
+          return (
+            c.zh.toLowerCase().indexOf(q) !== -1 ||
+            c.jp.toLowerCase().indexOf(q) !== -1 ||
+            (c.romaji && c.romaji.toLowerCase().indexOf(q) !== -1) ||
+            (c.hint && c.hint.toLowerCase().indexOf(q) !== -1) ||
+            (c.note && c.note.toLowerCase().indexOf(q) !== -1)
+          );
+        });
+      }
+
+      function triggerTwoStepDelete(id, onConfirm) {
+        if (state.pendingDeleteId === id) {
+          if (state.pendingDeleteTimer) clearTimeout(state.pendingDeleteTimer);
+          state.pendingDeleteId = null;
+          onConfirm();
+          return;
+        }
+        state.pendingDeleteId = id;
+        renderContent();
+        if (state.pendingDeleteTimer) clearTimeout(state.pendingDeleteTimer);
+        state.pendingDeleteTimer = setTimeout(function () {
+          state.pendingDeleteId = null;
+          renderContent();
+        }, 3200);
+      }
+
+      function deleteCustomCard(id) {
+        stopSpeech(true);
+        state.customCards = state.customCards.filter(function (c) { return c.id !== id; });
+        if (state.deletedEmbeddedIds.indexOf(id) === -1) {
+          state.deletedEmbeddedIds.push(id);
+        }
+        saveCustomData();
+        renderCategoryTabs();
+        renderContent();
+        showToast("已刪除自訂詞卡");
+      }
+
+      function deleteCustomVocab(id) {
+        stopSpeech(true);
+        state.customVocab = state.customVocab.filter(function (v) { return v.id !== id; });
+        if (state.deletedEmbeddedIds.indexOf(id) === -1) {
+          state.deletedEmbeddedIds.push(id);
+        }
+        saveCustomData();
+        renderCategoryTabs();
+        renderContent();
+        showToast("已刪除自訂單字");
+      }
+
+      function buildPhraseCardEl(rawCard) {
+        var c = getResolvedCard(rawCard);
+        var catLabel = findCategoryLabel(c.cat);
+
+        var cardEl = document.createElement("article");
+        cardEl.className = "phrase-card" + (c.isCustom ? " is-custom" : "");
+        cardEl.setAttribute("data-card-id", c.id);
+
+        var googleUrl = "https://translate.google.com/?sl=ja&tl=zh-TW&text=" + encodeURIComponent(c.speakText) + "&op=translate";
+
+        var slotHtml = "";
+        if (c.type === "people") {
+          slotHtml = '<div class="slot-area"><div class="slot-label">切換同行人數：</div><div class="slot-chips">' +
+            PEOPLE_OPTIONS.map(function (o) {
+              return '<button type="button" class="slot-chip ' + (state.peopleKey === o.key ? "active" : "") + '" data-slot="people" data-val="' + escapeHtml(o.key) + '">' + escapeHtml(o.label) + "</button>";
+            }).join("") + "</div></div>";
+        } else if (c.type === "food_no" || c.type === "food_allergy") {
+          var curKey = c.type === "food_no" ? state.foodNoKey : state.foodAllergyKey;
+          var foodList = getFoodOptions();
+          slotHtml = '<div class="slot-area"><div class="slot-label">選擇食材：</div><div class="slot-chips">' +
+            foodList.map(function (o) {
+              var cls = "slot-chip" + (o.isCustom ? " custom-chip" : "") + (curKey === o.key ? " active" : "");
+              return '<button type="button" class="' + cls + '" data-slot="' + escapeHtml(c.type) + '" data-val="' + escapeHtml(o.key) + '">' + escapeHtml(o.label) + "</button>";
+            }).join("") + "</div></div>";
+        } else if (c.type === "place") {
+          var plList = getPlaceOptions();
+          slotHtml = '<div class="slot-area"><div class="slot-label">選擇地點：</div><div class="slot-chips">' +
+            plList.map(function (o) {
+              var cls = "slot-chip" + (o.isCustom ? " custom-chip" : "") + (state.placeKey === o.key ? " active" : "");
+              return '<button type="button" class="' + cls + '" data-slot="place" data-val="' + escapeHtml(o.key) + '">' + escapeHtml(o.label) + "</button>";
+            }).join("") + "</div></div>";
+        } else if (c.type === "shoe_size") {
+          slotHtml = '<div class="slot-area"><div class="slot-label">選擇腳長（公分）：</div>' +
+            '<select class="slot-select" data-slot="shoe_size">' +
+            SHOE_SIZES.map(function (sz) {
+              return '<option value="' + sz + '"' + (state.shoeSize === sz ? " selected" : "") + ">" + sz + " 公分</option>";
+            }).join("") + "</select></div>";
+        }
+
+        var tagsHtml = "";
+        if (c.isCustom) tagsHtml += '<span class="card-tag custom-tag">自訂</span>';
+        if (catLabel && (!c.isCustom || c.cat !== "custom")) {
+          tagsHtml += '<span class="card-tag">' + escapeHtml(catLabel) + "</span>";
+        }
+
+        var isConfirming = state.pendingDeleteId === c.id;
+        var manageHtml = c.isCustom
+          ? '<div class="custom-manage-row">' +
+            '<button type="button" class="action-btn btn-edit">✎ 編輯</button>' +
+            '<button type="button" class="action-btn btn-delete' + (isConfirming ? " confirming" : "") + '">' + (isConfirming ? "確定刪除？再點一次" : "刪除") + "</button>" +
+            "</div>"
+          : "";
+
+        cardEl.innerHTML =
+          '<div class="card-top">' +
+            '<div class="zh-meaning">' + escapeHtml(c.zh) + "</div>" +
+            '<div class="card-tags">' + tagsHtml + "</div>" +
+          "</div>" +
+          '<div class="jp-text">' + escapeHtml(c.jp) + "</div>" +
+          (c.romaji ? '<div class="romaji-text">' + escapeHtml(c.romaji) + "</div>" : "") +
+          (c.hint ? '<div class="hint-text">' + escapeHtml(c.hint) + "</div>" : "") +
+          (c.note ? '<div class="note-text">※ ' + escapeHtml(c.note) + "</div>" : "") +
+          slotHtml +
+          '<div class="card-actions">' +
+            '<button type="button" class="action-btn play-normal">▶ 正常</button>' +
+            '<button type="button" class="action-btn play-slow">🐢 慢速</button>' +
+            '<button type="button" class="action-btn btn-copy">複製</button>' +
+            '<a class="action-btn" href="' + escapeHtml(googleUrl) + '" target="_blank" rel="noopener noreferrer">外部聽發音</a>' +
+            '<button type="button" class="action-btn btn-show-staff">🔍 放大出示給店員看</button>' +
+          "</div>" +
+          manageHtml;
+
+        cardEl.querySelector(".play-normal").addEventListener("click", function () {
+          stopSpeech(true);
+          speakText(c.speakText, 1.0, c.id);
+        });
+        cardEl.querySelector(".play-slow").addEventListener("click", function () {
+          stopSpeech(true);
+          speakText(c.speakText, 0.65, c.id);
+        });
+        cardEl.querySelector(".btn-copy").addEventListener("click", function () {
+          copyText(c.speakText, this);
+        });
+        cardEl.querySelector(".btn-show-staff").addEventListener("click", function () {
+          openStaffModal(c);
+        });
+
+        var editBtn = cardEl.querySelector(".btn-edit");
+        if (editBtn) {
+          editBtn.addEventListener("click", function () {
+            openEditorModal("phrase", rawCard);
+          });
+        }
+        var delBtn = cardEl.querySelector(".btn-delete");
+        if (delBtn) {
+          delBtn.addEventListener("click", function () {
+            triggerTwoStepDelete(c.id, function () { deleteCustomCard(c.id); });
+          });
+        }
+
+        var chips = cardEl.querySelectorAll(".slot-chip");
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].addEventListener("click", function () {
+            var slot = this.getAttribute("data-slot");
+            var val = this.getAttribute("data-val");
+            if (slot === "people") state.peopleKey = val;
+            if (slot === "food_no") state.foodNoKey = val;
+            if (slot === "food_allergy") state.foodAllergyKey = val;
+            if (slot === "place") state.placeKey = val;
+            renderContent();
+          });
+        }
+
+        var selectEl = cardEl.querySelector(".slot-select");
+        if (selectEl) {
+          selectEl.addEventListener("change", function () {
+            state.shoeSize = this.value;
+            renderContent();
+          });
+        }
+
+        return cardEl;
+      }
+
+      function renderVocabSection(container, customOnly) {
+        var q = state.searchQuery.trim().toLowerCase();
+        var groups = getVocabGroups();
+        var totalRendered = 0;
+
+        groups.forEach(function (group, gIdx) {
+          var items = group.items.filter(function (it) {
+            if (customOnly && !it.isCustom) return false;
+            if (!q) return true;
+            return (
+              it.zh.toLowerCase().indexOf(q) !== -1 ||
+              it.jp.toLowerCase().indexOf(q) !== -1 ||
+              (it.romaji && it.romaji.toLowerCase().indexOf(q) !== -1) ||
+              (it.hint && it.hint.toLowerCase().indexOf(q) !== -1)
+            );
+          });
+          if (items.length === 0) return;
+
+          var box = document.createElement("div");
+          box.className = "vocab-group";
+          box.innerHTML = '<h3 class="vocab-group-title">' + escapeHtml(group.title) + "</h3>";
+          var grid = document.createElement("div");
+          grid.className = "vocab-grid";
+
+          items.forEach(function (it, iIdx) {
+            totalRendered += 1;
+            var vid = it.isCustom ? it.id : ("vocab-" + gIdx + "-" + iIdx);
+            var wrap = document.createElement("div");
+            wrap.className = "vocab-item-wrap";
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "vocab-btn" + (it.isCustom ? " is-custom-vocab" : "");
+            btn.setAttribute("data-vocab-id", vid);
+            btn.innerHTML =
+              '<div class="vocab-jp">' + escapeHtml(it.jp) + "</div>" +
+              (it.romaji ? '<div class="vocab-sub">' + escapeHtml(it.romaji) + "</div>" : "") +
+              '<div class="vocab-zh">' + escapeHtml(it.zh) + "</div>";
+            btn.addEventListener("click", function () {
+              stopSpeech(true);
+              speakText(it.jp, 0.9, vid);
+            });
+            wrap.appendChild(btn);
+
+            if (it.isCustom) {
+              var mg = document.createElement("div");
+              mg.className = "vocab-manage";
+              var isConfirming = state.pendingDeleteId === it.id;
+
+              var eBtn = document.createElement("button");
+              eBtn.type = "button";
+              eBtn.className = "vocab-mini-btn";
+              eBtn.textContent = "編輯";
+              eBtn.addEventListener("click", function () {
+                openEditorModal("vocab", it);
+              });
+
+              var dBtn = document.createElement("button");
+              dBtn.type = "button";
+              dBtn.className = "vocab-mini-btn del" + (isConfirming ? " confirming" : "");
+              dBtn.textContent = isConfirming ? "確定？" : "刪除";
+              dBtn.addEventListener("click", function () {
+                triggerTwoStepDelete(it.id, function () { deleteCustomVocab(it.id); });
+              });
+
+              mg.appendChild(eBtn);
+              mg.appendChild(dBtn);
+              wrap.appendChild(mg);
+            }
+
+            grid.appendChild(wrap);
+          });
+
+          box.appendChild(grid);
+          container.appendChild(box);
+        });
+
+        return totalRendered;
+      }
+
+      function renderContent() {
+        contentArea.innerHTML = "";
+        var filtered = getFilteredCards();
+
+        if (state.activeCategory === "vocab") {
+          var vCount = renderVocabSection(contentArea, false);
+          visibleCount.textContent = String(vCount);
+          if (vCount === 0) {
+            contentArea.innerHTML = '<div class="empty-state">找不到符合「' + escapeHtml(searchInput.value) + "」的單字。</div>";
+          }
+          updatePlayingUI();
+          return;
+        }
+
+        if (state.activeCategory === "custom") {
+          visibleCount.textContent = String(filtered.length);
+          var hasAnyCustom = getCustomTotalCount() > 0;
+          if (!hasAnyCustom) {
+            contentArea.innerHTML =
+              '<div class="empty-state">目前還沒有自訂詞卡。<br>點擊右下角「<strong>＋ 新增詞卡</strong>」即可新增自己的句子或單字！<br><small style="color:#7c7770;">（若先前在預覽視窗新增過，可點右上角「⚙ 備份／匯出」匯入 JSON 備份或代碼）</small></div>';
+            return;
+          }
+          if (filtered.length > 0) {
+            var ch = document.createElement("h2");
+            ch.className = "section-heading";
+            ch.textContent = "自訂句子詞卡";
+            contentArea.appendChild(ch);
+            var clist = document.createElement("div");
+            clist.className = "card-list";
+            filtered.forEach(function (c) { clist.appendChild(buildPhraseCardEl(c)); });
+            contentArea.appendChild(clist);
+          }
+          var cvContainer = document.createElement("div");
+          var cvCount = renderVocabSection(cvContainer, true);
+          if (cvCount > 0) {
+            var cvh = document.createElement("h2");
+            cvh.className = "section-heading";
+            cvh.textContent = "自訂常用單字";
+            contentArea.appendChild(cvh);
+            contentArea.appendChild(cvContainer);
+          }
+          if (filtered.length === 0 && cvCount === 0) {
+            contentArea.innerHTML = '<div class="empty-state">找不到符合「' + escapeHtml(searchInput.value) + "」的自訂項目。</div>";
+          }
+          updatePlayingUI();
+          return;
+        }
+
+        visibleCount.textContent = String(filtered.length);
+
+        if (filtered.length === 0 && state.activeCategory !== "all") {
+          contentArea.innerHTML = '<div class="empty-state">找不到符合「' + escapeHtml(searchInput.value) + "」的句子，換個關鍵字試試看。</div>";
+          return;
+        }
+
+        if (state.activeCategory === "all" && !state.searchQuery.trim()) {
+          CATEGORIES.forEach(function (cat) {
+            if (cat.id === "all" || cat.id === "vocab") return;
+            var groupCards = filtered.filter(function (x) { return x.cat === cat.id; });
+            if (groupCards.length === 0) return;
+            var h = document.createElement("h2");
+            h.className = "section-heading";
+            h.textContent = cat.label;
+            contentArea.appendChild(h);
+            var list = document.createElement("div");
+            list.className = "card-list";
+            groupCards.forEach(function (c) { list.appendChild(buildPhraseCardEl(c)); });
+            contentArea.appendChild(list);
+          });
+          var vh = document.createElement("h2");
+          vh.className = "section-heading";
+          vh.textContent = "常用單字替換";
+          contentArea.appendChild(vh);
+          renderVocabSection(contentArea, false);
+        } else {
+          if (filtered.length > 0) {
+            var list2 = document.createElement("div");
+            list2.className = "card-list";
+            filtered.forEach(function (c) { list2.appendChild(buildPhraseCardEl(c)); });
+            contentArea.appendChild(list2);
+          }
+          if (state.activeCategory === "all") {
+            renderVocabSection(contentArea, false);
+          }
+          if (contentArea.children.length === 0) {
+            contentArea.innerHTML = '<div class="empty-state">找不到符合「' + escapeHtml(searchInput.value) + "」的句子，換個關鍵字試試看。</div>";
+          }
+        }
+
+        updatePlayingUI();
+      }
+
+      /* =========================================================
+         八、全部連續試聽
+         ========================================================= */
+      function runAutoplayStep() {
+        if (!state.isAutoplaying) return;
+        if (state.autoplayIndex >= state.autoplayQueue.length) {
+          stopSpeech(true);
+          return;
+        }
+        var raw = state.autoplayQueue[state.autoplayIndex];
+        var c = getResolvedCard(raw);
+        var el = document.querySelector('.phrase-card[data-card-id="' + c.id + '"]');
+        if (el && el.scrollIntoView) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        speakText(c.speakText, 1.0, c.id, function () {
+          if (!state.isAutoplaying) return;
+          state.autoplayIndex += 1;
+          setTimeout(runAutoplayStep, 550);
+        });
+      }
+
+      btnAutoplayStart.addEventListener("click", function () {
+        var list = getFilteredCards();
+        if (list.length === 0) return;
+        if (!("speechSynthesis" in window)) {
+          ttsWarning.classList.add("show");
+          return;
+        }
+        state.isAutoplaying = true;
+        state.autoplayQueue = list;
+        state.autoplayIndex = 0;
+        btnAutoplayStart.style.display = "none";
+        btnAutoplayStop.style.display = "inline-flex";
+        runAutoplayStep();
+      });
+
+      btnAutoplayStop.addEventListener("click", function () {
+        stopSpeech(true);
+      });
+
+      /* =========================================================
+         九、新增／編輯自訂詞卡彈窗
+         ========================================================= */
+      function setEditorMode(mode) {
+        state.editingMode = mode;
+        var isPhrase = mode === "phrase";
+        modePhraseBtn.classList.toggle("active", isPhrase);
+        modeVocabBtn.classList.toggle("active", !isPhrase);
+        phraseOnlyFields.style.display = isPhrase ? "block" : "none";
+        vocabOnlyFields.style.display = isPhrase ? "none" : "block";
+        btnSaveEntry.textContent = state.editingId ? "儲存變更" : (isPhrase ? "新增句子詞卡" : "新增常用單字");
+      }
+
+      function openEditorModal(mode, existingItem) {
+        formError.classList.remove("show");
+        formError.textContent = "";
+        state.editingId = existingItem ? existingItem.id : null;
+        modeSwitch.style.display = existingItem ? "none" : "grid";
+        editorTitle.textContent = existingItem ? (mode === "phrase" ? "編輯句子詞卡" : "編輯常用單字") : "新增詞卡";
+
+        if (existingItem) {
+          fieldZh.value = existingItem.zh || "";
+          fieldJp.value = existingItem.jp || "";
+          fieldRomaji.value = existingItem.romaji || "";
+          if (mode === "phrase") {
+            fieldHint.value = existingItem.hint || "";
+            fieldCat.value = existingItem.cat || "custom";
+            fieldNote.value = existingItem.note || "";
+          } else {
+            fieldVocabGroup.value = existingItem.group || "food";
+            fieldVocabHint.value = existingItem.hint || "";
+          }
+        } else {
+          fieldZh.value = "";
+          fieldJp.value = "";
+          fieldRomaji.value = "";
+          fieldHint.value = "";
+          fieldNote.value = "";
+          fieldVocabHint.value = "";
+          var defCat = (state.activeCategory !== "all" && state.activeCategory !== "vocab") ? state.activeCategory : "custom";
+          fieldCat.value = defCat;
+          fieldVocabGroup.value = "food";
+        }
+
+        setEditorMode(mode || (state.activeCategory === "vocab" ? "vocab" : "phrase"));
+        editorModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeEditorModal() {
+        editorModal.classList.remove("open");
+        document.body.style.overflow = "";
+        stopSpeech(false);
+      }
+
+      fabAdd.addEventListener("click", function () {
+        openEditorModal(state.activeCategory === "vocab" ? "vocab" : "phrase", null);
+      });
+      editorClose.addEventListener("click", closeEditorModal);
+      editorModal.addEventListener("click", function (ev) {
+        if (ev.target === editorModal) closeEditorModal();
+      });
+
+      modePhraseBtn.addEventListener("click", function () { setEditorMode("phrase"); });
+      modeVocabBtn.addEventListener("click", function () { setEditorMode("vocab"); });
+
+      btnPreviewNormal.addEventListener("click", function () {
+        var txt = fieldJp.value.trim();
+        if (!txt) {
+          formError.textContent = "請先填入「日文」欄位才能試聽。";
+          formError.classList.add("show");
+          return;
+        }
+        formError.classList.remove("show");
+        speakText(txt, 1.0, null);
+      });
+
+      btnPreviewSlow.addEventListener("click", function () {
+        var txt = fieldJp.value.trim();
+        if (!txt) {
+          formError.textContent = "請先填入「日文」欄位才能試聽。";
+          formError.classList.add("show");
+          return;
+        }
+        formError.classList.remove("show");
+        speakText(txt, 0.65, null);
+      });
+
+      editorForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var zh = fieldZh.value.trim();
+        var jp = fieldJp.value.trim();
+        if (!zh || !jp) {
+          formError.textContent = "請填寫必填的「中文意思」與「日文」欄位。";
+          formError.classList.add("show");
+          return;
+        }
+        formError.classList.remove("show");
+
+        var now = Date.now();
+        if (state.editingMode === "phrase") {
+          var cardObj = {
+            id: state.editingId || makeId("cc"),
+            cat: fieldCat.value || "custom",
+            zh: zh,
+            jp: jp,
+            romaji: fieldRomaji.value.trim(),
+            hint: fieldHint.value.trim(),
+            note: fieldNote.value.trim(),
+            isCustom: true,
+            updatedAt: now
+          };
+          if (state.editingId) {
+            state.customCards = state.customCards.map(function (c) {
+              return c.id === state.editingId ? cardObj : c;
+            });
+            showToast("已更新自訂詞卡");
+          } else {
+            state.customCards.push(cardObj);
+            showToast("已新增詞卡到「" + findCategoryLabel(cardObj.cat) + "」");
+          }
+        } else {
+          var vocabObj = {
+            id: state.editingId || makeId("cv"),
+            group: fieldVocabGroup.value || "other",
+            zh: zh,
+            jp: jp,
+            romaji: fieldRomaji.value.trim(),
+            hint: fieldVocabHint.value.trim(),
+            isCustom: true,
+            updatedAt: now
+          };
+          if (state.editingId) {
+            state.customVocab = state.customVocab.map(function (v) {
+              return v.id === state.editingId ? vocabObj : v;
+            });
+            showToast("已更新自訂單字");
+          } else {
+            state.customVocab.push(vocabObj);
+            showToast(
+              vocabObj.group === "food" ? "已新增食材並連動至替換標籤" :
+              vocabObj.group === "place" ? "已新增地點並連動至問路標籤" :
+              "已新增自訂單字"
+            );
+          }
+        }
+
+        saveCustomData();
+        closeEditorModal();
+        renderCategoryTabs();
+        renderContent();
+      });
+
+      /* =========================================================
+         十、備份／還原／匯出含自訂詞卡的獨立 HTML
+         ========================================================= */
+      function setBackupStatus(msg, isErr) {
+        backupStatus.textContent = msg;
+        backupStatus.className = "backup-status " + (isErr ? "err" : "ok");
+      }
+
+      function openBackupModal() {
+        backupStatus.className = "backup-status";
+        backupStatus.textContent = "";
+        backupModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeBackupModal() {
+        backupModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      btnOpenBackup.addEventListener("click", openBackupModal);
+      backupClose.addEventListener("click", closeBackupModal);
+      backupModal.addEventListener("click", function (ev) {
+        if (ev.target === backupModal) closeBackupModal();
+      });
+
+      function buildExportJsonString() {
+        return JSON.stringify({
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          cards: state.customCards,
+          vocab: state.customVocab
+        }, null, 2);
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        try {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      btnExportHtml.addEventListener("click", function () {
+        if (!INITIAL_HTML_TEMPLATE) {
+          setBackupStatus("無法取得原始網頁模板，請先改用「下載 JSON 備份」。", true);
+          return;
+        }
+        var embeddedObj = {
+          version: 1,
+          cards: state.customCards,
+          vocab: state.customVocab
+        };
+        // 將 < 轉義為 \u003c，避免自訂文字中出現結束標籤破壞 HTML
+        var safeJson = JSON.stringify(embeddedObj).replace(/</g, "\\u003c");
+        var replaced = INITIAL_HTML_TEMPLATE.replace(
+          /<script[^>]*id="embedded-custom-data"[^>]*>[\s\S]*?<\x2fscript>/i,
+          function () {
+            return '<scr' + 'ipt id="embedded-custom-data" type="application/json">' + safeJson + '<' + '/scr' + 'ipt>';
+          }
+        );
+        if (replaced === INITIAL_HTML_TEMPLATE && safeJson !== '{"version":1,"cards":[],"vocab":[]}') {
+          setBackupStatus("寫入內嵌資料區塊失敗，請改用 JSON 備份。", true);
+          return;
+        }
+        var ok = triggerDownload("tokyo_yuzawa_japanese_card_with_custom.html", replaced, "text/html;charset=utf-8");
+        if (ok) {
+          setBackupStatus("已匯出包含 " + state.customCards.length + " 張自訂詞卡與 " + state.customVocab.length + " 個自訂單字的新 HTML 檔！", false);
+        } else {
+          setBackupStatus("目前瀏覽器限制直接下載檔案，請改用下方「複製目前代碼」。", true);
+        }
+      });
+
+      btnExportJson.addEventListener("click", function () {
+        var str = buildExportJsonString();
+        var ok = triggerDownload("tokyo_yuzawa_custom_backup.json", str, "application/json;charset=utf-8");
+        if (ok) {
+          setBackupStatus("已下載 JSON 備份檔。", false);
+        } else {
+          setBackupStatus("目前瀏覽器限制下載，請改按「複製目前代碼」。", true);
+        }
+      });
+
+      function mergeImportedJson(text) {
+        var parsed;
+        try {
+          parsed = JSON.parse(text);
+        } catch (e) {
+          setBackupStatus("代碼格式不正確（不是有效的 JSON），請確認是否複製完整。", true);
+          return;
+        }
+        var incoming = sanitizeCustomData(parsed);
+        if (incoming.cards.length === 0 && incoming.vocab.length === 0) {
+          setBackupStatus("沒有在這份資料裡找到可用的詞卡或單字。", true);
+          return;
+        }
+        var cardMap = {};
+        state.customCards.forEach(function (c) { cardMap[c.id] = c; });
+        var addedCards = 0;
+        incoming.cards.forEach(function (c) {
+          if (!cardMap[c.id]) addedCards += 1;
+          cardMap[c.id] = c;
+          state.deletedEmbeddedIds = state.deletedEmbeddedIds.filter(function (did) { return did !== c.id; });
+        });
+        state.customCards = [];
+        for (var cid in cardMap) {
+          if (Object.prototype.hasOwnProperty.call(cardMap, cid)) state.customCards.push(cardMap[cid]);
+        }
+
+        var vocabMap = {};
+        state.customVocab.forEach(function (v) { vocabMap[v.id] = v; });
+        var addedVocab = 0;
+        incoming.vocab.forEach(function (v) {
+          if (!vocabMap[v.id]) addedVocab += 1;
+          vocabMap[v.id] = v;
+          state.deletedEmbeddedIds = state.deletedEmbeddedIds.filter(function (did) { return did !== v.id; });
+        });
+        state.customVocab = [];
+        for (var vid in vocabMap) {
+          if (Object.prototype.hasOwnProperty.call(vocabMap, vid)) state.customVocab.push(vocabMap[vid]);
+        }
+
+        saveCustomData();
+        renderCategoryTabs();
+        renderContent();
+        setBackupStatus("匯入成功！共新增／合併 " + addedCards + " 張詞卡、" + addedVocab + " 個單字（可再點「匯出含自訂詞卡的新 HTML」永久存進檔案）。", false);
+      }
+
+      inputImportJson.addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          mergeImportedJson(String(reader.result || ""));
+        };
+        reader.onerror = function () {
+          setBackupStatus("讀取檔案失敗，請再試一次。", true);
+        };
+        reader.readAsText(file, "utf-8");
+        this.value = "";
+      });
+
+      btnCopyBackupCode.addEventListener("click", function () {
+        var str = buildExportJsonString();
+        backupCodeArea.value = str;
+        copyText(str, null);
+        setBackupStatus("已將目前備份代碼填入文字框並複製。", false);
+      });
+
+      btnImportBackupCode.addEventListener("click", function () {
+        var txt = backupCodeArea.value.trim();
+        if (!txt) {
+          setBackupStatus("請先在文字框貼上備份代碼。", true);
+          return;
+        }
+        mergeImportedJson(txt);
+      });
+
+      btnClearCustom.addEventListener("click", function () {
+        if (!state.clearConfirming) {
+          state.clearConfirming = true;
+          btnClearCustom.classList.add("confirming");
+          btnClearCustom.textContent = "確定清除全部自訂資料？再點一次";
+          if (state.clearTimer) clearTimeout(state.clearTimer);
+          state.clearTimer = setTimeout(function () {
+            state.clearConfirming = false;
+            btnClearCustom.classList.remove("confirming");
+            btnClearCustom.textContent = "清除全部自訂資料";
+          }, 3200);
+          return;
+        }
+        state.clearConfirming = false;
+        if (state.clearTimer) clearTimeout(state.clearTimer);
+        btnClearCustom.classList.remove("confirming");
+        btnClearCustom.textContent = "清除全部自訂資料";
+
+        var embedded = readEmbeddedData();
+        embedded.cards.forEach(function (c) {
+          if (state.deletedEmbeddedIds.indexOf(c.id) === -1) state.deletedEmbeddedIds.push(c.id);
+        });
+        embedded.vocab.forEach(function (v) {
+          if (state.deletedEmbeddedIds.indexOf(v.id) === -1) state.deletedEmbeddedIds.push(v.id);
+        });
+        state.customCards = [];
+        state.customVocab = [];
+        saveCustomData();
+        renderCategoryTabs();
+        renderContent();
+        setBackupStatus("已清除全部自訂詞卡與單字。", false);
+      });
+
+      /* =========================================================
+         十一、搜尋框與放大出示 Modal
+         ========================================================= */
+      searchInput.addEventListener("input", function () {
+        state.searchQuery = searchInput.value;
+        searchClear.classList.toggle("show", state.searchQuery.length > 0);
+        renderContent();
+      });
+
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        state.searchQuery = "";
+        searchClear.classList.remove("show");
+        searchInput.focus();
+        renderContent();
+      });
+
+      function openStaffModal(resolvedCard) {
+        modalZh.textContent = resolvedCard.zh;
+        modalJp.textContent = resolvedCard.jp;
+        modalRomaji.textContent = resolvedCard.romaji || "";
+        modalCurrentSpeakText = resolvedCard.speakText;
+        staffModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeStaffModal() {
+        staffModal.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      modalClose.addEventListener("click", closeStaffModal);
+      modalPlayNormal.addEventListener("click", function () {
+        if (modalCurrentSpeakText) speakText(modalCurrentSpeakText, 1.0, null);
+      });
+      modalPlaySlow.addEventListener("click", function () {
+        if (modalCurrentSpeakText) speakText(modalCurrentSpeakText, 0.65, null);
+      });
+
+      /* =========================================================
+         十二、啟動初始化
+         ========================================================= */
+      function initApp() {
+        // 先在修改 DOM 前快照完整原始 HTML（供匯出含自訂詞卡的新 HTML 使用）
+        try {
+          INITIAL_HTML_TEMPLATE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        } catch (e) {
+          INITIAL_HTML_TEMPLATE = "";
+        }
+
+        if (!storageAvailable) {
+          storageWarning.classList.add("show");
+        }
+
+        loadAllCustomData();
+
+        if ("speechSynthesis" in window) {
+          initVoices();
+          if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+            window.speechSynthesis.onvoiceschanged = initVoices;
+          }
+        } else {
+          state.ttsAvailable = false;
+          ttsWarning.classList.add("show");
+        }
+
+        renderCategoryTabs();
+        renderContent();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
